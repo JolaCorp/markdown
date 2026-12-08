@@ -1,4 +1,4 @@
-stages: [build]
+stages: [build, publish]
 
 build:macos:
   stage: build
@@ -9,3 +9,12 @@ build:macos:
   artifacts:
     paths: [build/macos/]
     expire_in: 30 days
+
+# UAT image (rules.md #27 as amended 2026-12-08): the same Dockerfile, published as
+# registry.binteca.io/binteca/images/markdown-uat for tenant-binteca-aut. Protected refs only.
+include:
+  - project: jolacorp/ci-templates
+    ref: v1.0.1
+    file: /templates/kaniko.yml
+    inputs:
+      image_name: markdown-uat
