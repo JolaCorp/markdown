@@ -18,3 +18,7 @@ include:
     file: /templates/kaniko.yml
     inputs:
       image_name: markdown-uat
+
+# Not gated on the macOS build (its runner is stale); the image builds on the k8s runner.
+publish:image:
+  needs: []
